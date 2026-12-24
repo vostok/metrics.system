@@ -6,7 +6,10 @@ namespace Vostok.Metrics.System.Benchmark
     {
         private static void Main(string[] args)
         {
-            BenchmarkRunner.Run<MetricsCollectorBenchmark>();
+            if (args.Length == 0)
+                BenchmarkRunner.Run<MetricsCollectorBenchmark>();
+            else
+                BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly).Run(args);
         }
     }
 }

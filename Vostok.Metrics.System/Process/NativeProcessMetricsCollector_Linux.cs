@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using Vostok.Metrics.System.Helpers;
 using Vostok.Metrics.System.Helpers.Linux;
 
@@ -118,7 +117,7 @@ namespace Vostok.Metrics.System.Process
             return false;
         }
 
-        private bool ReadOpenFilesCount(out int filesCount)
+        internal bool ReadOpenFilesCount(out int filesCount, string path = "/proc/self/fd/")
         {
             filesCount = 0;
 
@@ -129,7 +128,7 @@ namespace Vostok.Metrics.System.Process
                     //https://unix.stackexchange.com/questions/365922/monitoring-number-of-open-fds-per-process-efficiently
                     //кажется быстро не посчитать
                     // /proc/PID/status FDSize не то
-                    filesCount = Directory.EnumerateFiles("/proc/self/fd/").Count();
+                    filesCount = DirectoryFileCounter.Count(path);
                     return true;
                 }
                 catch (DirectoryNotFoundException)
