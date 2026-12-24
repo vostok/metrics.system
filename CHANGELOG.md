@@ -1,3 +1,7 @@
+## 0.3.25 (24-12-2026):
+
+Decrease allocations in file handlers counting 
+
 ## 0.3.24 (16-12-2024): 
 
 Bump NuGet deps versions
